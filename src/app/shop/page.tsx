@@ -226,7 +226,8 @@ function ResultRow({ productId }: { productId: string }) {
   const r = ratingFor(product.id);
 
   return (
-    <div className="grid grid-cols-[140px_1fr_220px] gap-4">
+    <div className="grid grid-cols-[96px_1fr] sm:grid-cols-[140px_1fr_220px] gap-3 sm:gap-4">
+      {/* Image */}
       <Link href={`/product/${product.slug}`} className="block">
         <div className="aspect-square bg-steel-100 rounded-sm overflow-hidden">
           <MetalThumbnail
@@ -237,14 +238,15 @@ function ResultRow({ productId }: { productId: string }) {
         </div>
       </Link>
 
+      {/* Title + meta */}
       <div className="min-w-0">
         <Link
           href={`/product/${product.slug}`}
-          className="text-base font-medium text-steel-900 hover:text-link line-clamp-2"
+          className="text-sm sm:text-base font-medium text-steel-900 hover:text-link line-clamp-2"
         >
           {product.name}
         </Link>
-        <div className="text-xs text-steel-500 mt-0.5">
+        <div className="text-xs text-steel-500 mt-0.5 line-clamp-1">
           {product.grade}
           {product.finish && ` · ${product.finish}`}
           {" · "}
@@ -258,36 +260,39 @@ function ResultRow({ productId }: { productId: string }) {
             Bestseller
           </span>
         )}
-        <p className="text-sm text-steel-700 mt-2 line-clamp-2">
+        <p className="hidden sm:block text-sm text-steel-700 mt-2 line-clamp-2">
           {product.description}
         </p>
       </div>
 
-      <div className="flex flex-col items-end justify-start gap-2 text-right">
-        <div>
-          <div className="flex items-baseline gap-1.5 justify-end">
-            <span className="text-2xl font-bold text-steel-900">
-              <span className="text-sm align-top relative top-1.5 mr-0.5">$</span>
-              {product.unitPrice.toFixed(2)}
-            </span>
-            <span className="text-xs text-steel-500">
-              {product.pricingMode === "per-inch" ? "/in" : "/sq in"}
-            </span>
+      {/* Right rail — wraps to a full-width row below on mobile */}
+      <div className="col-span-2 sm:col-span-1 border-t border-steel-200 pt-3 sm:border-0 sm:pt-0">
+        <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end sm:justify-start">
+          <div className="text-left sm:text-right">
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xl sm:text-2xl font-bold text-steel-900">
+                <span className="text-xs sm:text-sm align-top relative top-1 sm:top-1.5 mr-0.5">$</span>
+                {product.unitPrice.toFixed(2)}
+              </span>
+              <span className="text-xs text-steel-500">
+                {product.pricingMode === "per-inch" ? "/in" : "/sq in"}
+              </span>
+            </div>
+            <p className="text-xs text-steel-700 mt-1">
+              <span className="text-emerald-700 font-bold">FREE delivery</span>{" "}
+              on {formatMoney(35)}+
+            </p>
+            <p className="hidden sm:block text-xs text-steel-700 mt-0.5">
+              <span className="font-bold">In stock</span> · No minimum
+            </p>
           </div>
-          <p className="text-xs text-steel-700 mt-1">
-            <span className="text-emerald-700 font-bold">FREE delivery</span>{" "}
-            on orders {formatMoney(35)}+
-          </p>
-          <p className="text-xs text-steel-700 mt-0.5">
-            <span className="font-bold">In stock</span> · No minimum
-          </p>
+          <Link
+            href={`/product/${product.slug}`}
+            className="btn-primary shrink-0 whitespace-nowrap sm:w-full"
+          >
+            Configure &amp; add
+          </Link>
         </div>
-        <Link
-          href={`/product/${product.slug}`}
-          className="btn-primary w-full"
-        >
-          Configure &amp; add
-        </Link>
       </div>
     </div>
   );
