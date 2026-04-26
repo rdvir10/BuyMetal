@@ -36,34 +36,64 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30">
-      {/* Primary dark bar */}
+      {/* Primary dark bar — wraps to two rows on mobile so the search gets full width */}
       <div className="bg-brand-700 text-white">
-        <div className="max-w-[1500px] mx-auto px-2 h-[60px] flex items-center gap-2">
+        <div className="max-w-[1500px] mx-auto px-2 py-2 md:py-0 md:h-[60px] flex flex-wrap items-center gap-2">
           <Link
             href="/"
             className="header-link flex items-center gap-1 px-2 h-12"
           >
             <span aria-hidden className="inline-block w-2 h-2 rounded-full bg-accent" />
-            <span className="font-extrabold text-2xl tracking-tight">
+            <span className="font-extrabold text-xl sm:text-2xl tracking-tight">
               BuyMetal
             </span>
-            <span className="text-[11px] text-steel-300 self-end mb-1">.com</span>
+            <span className="hidden sm:inline text-[11px] text-steel-300 self-end mb-1">.com</span>
           </Link>
 
-          <Link href="/shop" className="header-link hidden md:flex flex-col h-12 justify-center">
+          <Link href="/shop" className="header-link hidden lg:flex flex-col h-12 justify-center">
             <span className="text-[11px] text-steel-300 leading-tight">Deliver to</span>
             <span className="font-bold text-sm leading-tight">📍 USA</span>
           </Link>
 
-          {/* Search bar with department selector */}
+          {/* Right-side cart — stays on row 1 on mobile so the search can drop to row 2 */}
+          <Link
+            href="/cart"
+            className="header-link relative flex items-end gap-1 h-12 pb-1 ml-auto order-2 md:order-none"
+          >
+            <span className="relative">
+              <CartIcon />
+              <span className="absolute -top-1 -right-2 text-accent font-bold text-sm">
+                {itemCount}
+              </span>
+            </span>
+            <span className="font-bold text-sm hidden sm:inline">Cart</span>
+          </Link>
+
+          <Link
+            href="/shop"
+            className="header-link hidden lg:flex flex-col h-12 justify-center order-3 md:order-none"
+          >
+            <span className="text-[11px] text-steel-300 leading-tight">Hello, sign in</span>
+            <span className="font-bold text-sm leading-tight">Account &amp; Lists</span>
+          </Link>
+
+          <Link
+            href="/cart"
+            className="header-link hidden lg:flex flex-col h-12 justify-center order-4 md:order-none"
+          >
+            <span className="text-[11px] text-steel-300 leading-tight">Returns</span>
+            <span className="font-bold text-sm leading-tight">&amp; Orders</span>
+          </Link>
+
+          {/* Search — full-width on mobile (drops to its own row via flex-wrap), inline on md+ */}
           <form
             onSubmit={onSearch}
-            className="flex-1 flex items-stretch h-10 rounded overflow-hidden focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-0 max-w-3xl"
+            className="order-last md:order-none w-full md:w-auto md:flex-1 flex items-stretch h-10 rounded overflow-hidden focus-within:ring-2 focus-within:ring-accent md:max-w-3xl"
           >
             <select
               value={dept}
               onChange={(e) => setDept(e.target.value)}
-              className="bg-steel-100 hover:bg-steel-200 text-xs text-steel-900 px-2 border-r border-steel-300 focus:outline-none cursor-pointer"
+              className="hidden sm:block bg-steel-100 hover:bg-steel-200 text-xs text-steel-900 px-2 border-r border-steel-300 focus:outline-none cursor-pointer max-w-[8rem]"
               aria-label="Department"
             >
               {SEARCH_DEPTS.map((d) => (
@@ -74,39 +104,19 @@ export default function Header() {
             </select>
             <input
               type="search"
-              placeholder="Search BuyMetal — sheets, bars, tubes, alloys…"
+              placeholder="Search materials…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="flex-1 px-3 text-sm text-steel-900 focus:outline-none"
+              className="flex-1 min-w-0 px-3 text-sm text-steel-900 focus:outline-none"
             />
             <button
               type="submit"
-              className="bg-accent hover:bg-accent-dark text-brand-900 px-4 flex items-center justify-center"
+              className="bg-accent hover:bg-accent-dark text-brand-900 px-4 flex items-center justify-center shrink-0"
               aria-label="Search"
             >
               <SearchIcon />
             </button>
           </form>
-
-          <Link href="/shop" className="header-link hidden lg:flex flex-col h-12 justify-center">
-            <span className="text-[11px] text-steel-300 leading-tight">Hello, sign in</span>
-            <span className="font-bold text-sm leading-tight">Account &amp; Lists</span>
-          </Link>
-
-          <Link href="/cart" className="header-link hidden md:flex flex-col h-12 justify-center">
-            <span className="text-[11px] text-steel-300 leading-tight">Returns</span>
-            <span className="font-bold text-sm leading-tight">&amp; Orders</span>
-          </Link>
-
-          <Link href="/cart" className="header-link relative flex items-end gap-1 h-12 pb-1">
-            <span className="relative">
-              <CartIcon />
-              <span className="absolute -top-1 -right-2 text-accent font-bold text-sm">
-                {itemCount}
-              </span>
-            </span>
-            <span className="font-bold text-sm hidden sm:inline">Cart</span>
-          </Link>
         </div>
       </div>
 
