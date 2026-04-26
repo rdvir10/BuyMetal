@@ -1,0 +1,17 @@
+node_modules
+.next
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Local Claude Code / IDE settings
+.claude/
+
+# Source materials used during design — not part of the app
+top online metal outlets sellers.pdf
+Hadco Metal Trading - Materials Catalog.docx
+Screenshot_*.jpg
+Screenshot_*.png
+*.docx
+*.pdf

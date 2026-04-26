@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #eaeded;
+  --surface: #ffffff;
+  --fg: #0f1111;
+  --muted: #565959;
+  --border: #d5d9d9;
+  --link: #0e7490;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  /* Yellow primary CTA (Add to Cart pattern). */
+  .btn-primary {
+    @apply btn bg-accent hover:bg-accent-dark text-brand-900 px-4 py-2 text-sm border border-accent-dark;
+  }
+  /* Orange secondary CTA (Buy Now pattern). */
+  .btn-cta {
+    @apply btn bg-accent-orange hover:bg-accent-orangeDark text-brand-900 px-4 py-2 text-sm border border-accent-orangeDark;
+  }
+  /* Subtle outline secondary. */
+  .btn-secondary {
+    @apply btn border border-steel-300 hover:bg-steel-50 text-steel-900 px-4 py-2 text-sm bg-white;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-steel-100 text-steel-900 px-3 py-1.5 text-sm;
+  }
+  .btn-outline {
+    @apply btn-secondary;
+  }
+  .input {
+    @apply w-full rounded border border-steel-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent-orange focus:border-transparent;
+  }
+  .label {
+    @apply block text-xs font-medium text-steel-700 mb-1;
+  }
+  /* White surface card for content sections. */
+  .surface {
+    @apply bg-white border border-steel-200 rounded;
+  }
+  /* Dense product card (no hover border, just hover shadow). */
+  .card {
+    @apply bg-white rounded transition-shadow;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide;
+  }
+  /* Inline-link style — common e-commerce blue/teal that turns warm on hover. */
+  .link {
+    @apply text-link hover:text-link-hover hover:underline;
+  }
+  /* Section heading inside surface cards. */
+  .section-title {
+    @apply text-xl font-bold text-steel-900;
+  }
+  /* Header nav link — subtle border on hover for the top dark bar. */
+  .header-link {
+    @apply px-2 py-2 text-xs text-white border border-transparent hover:border-white rounded-sm transition-colors;
+  }
+}
